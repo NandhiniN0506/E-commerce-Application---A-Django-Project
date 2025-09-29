@@ -1,0 +1,32 @@
+{% extends "master.html" %}
+        
+{% block title %}
+Products List
+{%endblock%}
+
+{%block content %}
+
+        <ul>
+        {% for p in member %}
+            <li>
+                <strong>{{ p.title }}</strong><br>
+                Slug: {{ p.slug }}<br>
+                Description: {{ p.description }}<br>
+                Price: {{ p.unit_price }}<br>
+                Inventory: {{ p.inventory }}<br>
+                Last Updated: {{ p.last_updated }}<br>
+                Membership: {{ p.get_membership_display }}<br>
+                Collection: {{ p.collection.title }}<br>
+                Promotions:
+                {% for promo in p.promotions.all %}
+                    {{ promo.description }} ({{ promo.discount }}){% if not forloop.last %}, {% endif %}
+                {% empty %}
+                    No Promotions
+                {% endfor %}
+            </li>
+            <hr>
+        {% endfor %}
+        </ul>
+
+    
+{%endblock%}

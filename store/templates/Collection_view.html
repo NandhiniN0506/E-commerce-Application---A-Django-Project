@@ -1,0 +1,22 @@
+{% extends "master.html" %}
+
+{% block title %}
+Collections List
+{% endblock %}
+
+{% block content %}
+<h1>Collection Values</h1>
+
+<ul>
+    {% for x in mymember %}
+        <li>
+            <strong>{{ x.title }}</strong><br>
+            Feature Product: {% if x.feature_product %}{{ x.feature_product.title }}{% else %}None{% endif %}
+        </li>
+    {% empty %}
+        <li>No collections found.</li>
+    {% endfor %}
+</ul>
+
+<p>Back to <a href="{% url 'product_list' %}">Products</a></p>
+{% endblock %}
